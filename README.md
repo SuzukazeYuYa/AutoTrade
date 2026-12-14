@@ -1,6 +1,6 @@
 # AutoTrade（卫月 / Dalamud 版）
 
-复刻 `rbSrc` 里的 RebornBuddy 插件 `LlamaBotBases.AutoTrade`：向目标玩家交付清单里的物品与金币，并自动接受他人发起的交易。全部交互改用 Dalamud + FFXIVClientStructs，不依赖任何 RB API。
+复刻`LlamaBotBases.AutoTrade`：向目标玩家交付清单里的物品与金币，并自动接受他人发起的交易。全部交互改用 Dalamud + FFXIVClientStructs，不依赖任何 RB API。
 
 ## 工程结构
 
