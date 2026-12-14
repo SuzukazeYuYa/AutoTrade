@@ -122,6 +122,22 @@
 
 作为开发插件加载：`/xlplugins` → 开发插件 → 添加插件路径 `D:\Projects\Dalamud\AutoTrade\bin\Release`。
 
+## 版本控制
+
+仓库：<https://github.com/SuzukiYuYa/AutoTrade>（SSH：`git@github.com:SuzukazeYuYa/AutoTrade.git`）
+
+```cmd
+cd /d D:\Projects\Dalamud\AutoTrade
+git status
+git add -A
+git commit -m "fix: 说明这次改了什么"
+git push
+```
+
+- 默认分支 `main`，已设置 `origin/main` 上游，直接 `git push` 即可。
+- `.gitignore` 排除 `bin/`、`obj/`、`.idea/`、`*.user`，以及 `rbSrc/`（RB 原版参考源码属第三方代码，仅本地参考，不发布）。
+- 本机 git 不在 PATH 上，完整路径 `D:\Program Files\Git\cmd\git.exe`。
+
 ## 构建
 
 ```cmd
