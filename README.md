@@ -124,7 +124,7 @@
 
 ## 版本控制
 
-仓库：<https://github.com/SuzukiYuYa/AutoTrade>（SSH：`git@github.com:SuzukazeYuYa/AutoTrade.git`）
+仓库：<https://github.com/SuzukazeYuYa/AutoTrade>（SSH：`git@github.com:SuzukazeYuYa/AutoTrade.git`）
 
 ```cmd
 cd /d D:\Projects\Dalamud\AutoTrade
