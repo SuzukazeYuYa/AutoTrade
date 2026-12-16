@@ -34,9 +34,10 @@ public sealed class Plugin : IDalamudPlugin
         IClientState clientState,
         IObjectTable objects,
         IDataManager data,
+        ITextureProvider texture,
         IDalamudPluginInterface pluginInterface)
     {
-        Svc.Initialize(commands, condition, targets, gameGui, chat, framework, log, clientState, objects, data, pluginInterface);
+        Svc.Initialize(commands, condition, targets, gameGui, chat, framework, log, clientState, objects, data, texture, pluginInterface);
 
         _commands = commands;
         _framework = framework;

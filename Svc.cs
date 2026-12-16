@@ -21,6 +21,7 @@ internal static class Svc
     public static IClientState ClientState = null!;
     public static IObjectTable Objects = null!;
     public static IDataManager Data = null!;
+    public static ITextureProvider Texture = null!;
     public static IDalamudPluginInterface Plugin = null!;
 
     public static void Initialize(
@@ -34,6 +35,7 @@ internal static class Svc
         IClientState clientState,
         IObjectTable objects,
         IDataManager data,
+        ITextureProvider texture,
         IDalamudPluginInterface plugin)
     {
         Commands = commands;
@@ -46,6 +48,7 @@ internal static class Svc
         ClientState = clientState;
         Objects = objects;
         Data = data;
+        Texture = texture;
         Plugin = plugin;
     }
 }

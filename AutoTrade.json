@@ -8,6 +8,8 @@
   "ApplicableVersion": "any",
   "DalamudApiLevel": 15,
   "Tags": [ "utility", "automation", "trade" ],
+  "IconUrl": "https://raw.githubusercontent.com/SuzukazeYuYa/AutoTrade/main/Assets/icon.png",
+  "RepoUrl": "https://github.com/SuzukazeYuYa/AutoTrade",
   "LoadRequiredState": 0,
   "LoadSync": false,
   "CanUnloadAsync": false,

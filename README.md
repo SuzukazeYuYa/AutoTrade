@@ -1,5 +1,7 @@
 # AutoTrade（卫月 / Dalamud 版）
 
+<img src="Assets/icon.png" width="96" alt="AutoTrade 图标">
+
 复刻`LlamaBotBases.AutoTrade`：向目标玩家交付清单里的物品与金币，并自动接受他人发起的交易。全部交互改用 Dalamud + FFXIVClientStructs，不依赖任何 RB API。
 
 ## 工程结构
@@ -8,6 +10,8 @@
 | --- | --- |
 | `Plugin.cs` | 插件入口、`/autotrade` 命令、Framework 帧驱动、窗口管理 |
 | `Svc.cs` | Dalamud 服务容器 |
+| `IconTexture.cs` | 插件图标：嵌入资源加载与取纹理 |
+| `Assets/icon.png` | 图标原图（512×512），打包进 dll 作嵌入资源 |
 | `Configuration.cs` | 配置：金币总额、清单（物品 + HQ + 数量） |
 | `Inventory.cs` | 主背包（1~4 号包 + 水晶）扫描、HQ 的 TrueItemId、堆叠合并 |
 | `TradeApi.cs` | 交易窗口按钮点击、数量窗口、确认框、`SendTradeRequest`、`SetTradeGilAmount`、放入物品 |

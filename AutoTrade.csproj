@@ -33,6 +33,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- 插件图标：以嵌入资源形式打进 dll，用 ITextureProvider.GetFromManifestResource 读取，不依赖外部文件路径 -->
+    <None Remove="Assets\icon.png" />
+    <EmbeddedResource Include="Assets\icon.png" LogicalName="AutoTrade.Assets.icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="Dalamud">
       <HintPath>$(DalamudLibPath)\Dalamud.dll</HintPath>
       <Private>false</Private>

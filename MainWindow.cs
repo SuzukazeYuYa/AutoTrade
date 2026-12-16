@@ -52,11 +52,20 @@ internal sealed class MainWindow : Window
             ? new Vector4(1f, 0.75f, 0.3f, 1f)
             : new Vector4(0.5f, 0.85f, 0.5f, 1f);
 
+        // 图标放左上，右边竖向排状态文字；纹理还没解码好时这一帧跳过，下一帧自然会出来
+        var icon = IconTexture.Wrap;
+        if (icon != null)
+        {
+            var height = MathF.Max(ImGui.GetTextLineHeightWithSpacing() * 3f, 44f);
+            ImGui.Image(icon.Handle, new Vector2(height, height));
+            ImGui.SameLine();
+        }
+
+        ImGui.BeginGroup();
         ImGui.TextColored(color, $"状态：{_runner.Status}");
-        ImGui.SameLine();
-        ImGui.TextDisabled($"| 目标：{DescribeTarget()}");
-        ImGui.SameLine();
-        ImGui.TextDisabled($"| 交易中：{DescribeRunState()}   待发 {_runner.PendingCount} 组");
+        ImGui.TextDisabled($"目标：{DescribeTarget()}");
+        ImGui.TextDisabled($"交易中：{DescribeRunState()}   待发 {_runner.PendingCount} 组");
+        ImGui.EndGroup();
     }
 
     private string DescribeRunState() => _runner.IsRunning ? "发包中" : "否";
