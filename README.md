@@ -6,19 +6,34 @@
 
 ## 工程结构
 
-| 文件 | 作用 |
+```
+AutoTrade/
+├─ AutoTrade.csproj          工程文件（源码在 src/，图标在 Assets/）
+├─ AutoTrade.json            插件清单（卫月读取，跟 dll 一起输出）
+├─ README.md
+├─ .gitignore                排除 bin/ obj/ .idea/ rbSrc/
+├─ src/                      全部插件源码
+│  ├─ Plugin.cs              插件入口、/autotrade 命令、Framework 帧驱动、窗口管理
+│  ├─ Svc.cs                 Dalamud 服务容器
+│  ├─ Configuration.cs       配置：金币总额、清单（物品 + HQ + 数量）
+│  ├─ Inventory.cs           主背包扫描、HQ 的 TrueItemId、堆叠合并
+│  ├─ TradeApi.cs            交易窗口按钮点击、数量窗口、确认框、申请/填金币/放物品
+│  ├─ TradeRunner.cs         交易流程协程 + 勾选框驱动的自动接受交易
+│  ├─ MainWindow.cs          ImGui 界面，替代原版 WinForms 设置表单
+│  ├─ IconTexture.cs         图标（窗口内显示）：从嵌入资源取纹理
+│  ├─ Coroutine.cs           帧驱动协程
+│  └─ NativeInput.cs         Win32 鼠标兜底点击
+├─ Assets/
+│  └─ icon.png               唯一一份图标（512×512 正方形），既嵌进 dll 又拷到输出 images\
+└─ rbSrc/                    RB 原版参考源码，不参与编译、不进仓库
+```
+
+图标只有一个源文件 `Assets/icon.png`，两种用途都从它来：
+
+| 用途 | 途径 |
 | --- | --- |
-| `Plugin.cs` | 插件入口、`/autotrade` 命令、Framework 帧驱动、窗口管理 |
-| `Svc.cs` | Dalamud 服务容器 |
-| `IconTexture.cs` | 插件图标（窗口内显示）：嵌入资源加载与取纹理 |
-| `Assets/icon.png` | 图标原图（512×512），打包进 dll 作嵌入资源 |
-| `images/icon.png` | **卫月插件列表用的图标**（512×512 正方形），构建时拷到 dll 同目录 |
-| `Configuration.cs` | 配置：金币总额、清单（物品 + HQ + 数量） |
-| `Inventory.cs` | 主背包（1~4 号包 + 水晶）扫描、HQ 的 TrueItemId、堆叠合并 |
-| `TradeApi.cs` | 交易窗口按钮点击、数量窗口、确认框、`SendTradeRequest`、`SetTradeGilAmount`、放入物品 |
-| `TradeRunner.cs` | 交易流程协程：拆单 → 放金币/物品 → 提出条件 → 确认 → 成交校验 → 重试；外加勾选框驱动的自动接受交易 |
-| `MainWindow.cs` | ImGui 界面，替代原版 WinForms 设置表单 |
-| `rbSrc/` | RB 原版参考源码，不参与编译 |
+| 卫月插件列表 | csproj 里 `Link="images\icon.png"`，构建时拷成 `bin\Release\images\icon.png`（Dalamud 固定读这个路径） |
+| 插件窗口内部 | `EmbeddedResource` 打进 dll，`LogicalName=AutoTrade.Assets.icon.png`，`IconTexture.cs` 按这个名字取 |
 
 ## 与 RB 版的功能对照
 
@@ -129,16 +144,16 @@
 
 ## 图标
 
-插件列表里的图标不是从 dll 里读的，而是**固定从 dll 同目录的 `images\icon.png` 读**（Dalamud `PluginImageCache.DownloadPluginIconAsync`：`plugin is { IsDev: true }` 时先找 `<dll 目录>\images\icon.png`，读不到才退回清单里的 `IconUrl`）。所以：
+插件列表里的图标不是从 dll 里读的，而是**固定从 dll 同目录的 `images\icon.png` 读**（Dalamud `PluginImageCache.DownloadPluginIconAsync`：`plugin is { IsDev: true }` 时先找 `<dll 目录>\images\icon.png`，读不到才退回清单里的 `IconUrl`）。仓库里只保留**一份**源图，构建时一条 `Link` 搞定两条通路：
 
 | 位置 | 用途 |
 | --- | --- |
-| `images\icon.png`（项目根） | 图标源文件，`.csproj` 里以 `CopyToOutputDirectory=PreserveNewest` 拷到 `bin\Release\images\icon.png` |
-| `bin\Release\images\icon.png` | 卫月插件列表实际读取的文件 |
-| `Assets\icon.png` | 同一张图，作嵌入资源打在 dll 里，只供插件窗口自己绘制用（`IconTexture.cs`） |
+| `Assets\icon.png` | 唯一源图（512×512 正方形） |
+| `bin\Release\images\icon.png` | 构建时由 `Assets\icon.png` 通过 `Link="images\icon.png"` 拷贝出来，卫月插件列表实际读取 |
+| dll 内 `AutoTrade.Assets.icon.png` | 同一份图作嵌入资源，只供插件窗口自己绘制（`IconTexture.cs`） |
 
 - 必须是**正方形**且不超过 512×512（Dalamud 用 `requireSquare: true` 校验，`PluginIconWidth/Height = 512`）。
-- `AutoTrade.json` 里也写了 `IconUrl` 指向仓库里的 `images/icon.png`，将来作为第三方插件分发时用得上。
+- `AutoTrade.json` 里只有**一条** `IconUrl`，指向仓库里的 `Assets/icon.png`，作为第三方插件分发时才会用到（开发插件走同目录文件，用不到这条）。
 - 换图后图标有缓存：`PluginImageCache.pluginIconMap` 按插件 ID 记一次，重载插件不会刷新，**要重启游戏（或重启 XIVLauncher 的 Dalamud）**才会重新读。
 
 ## 版本控制

@@ -23,9 +23,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- rbSrc 是 RebornBuddy 原版参考源码，不参与本工程编译 -->
+    <!-- rbSrc 是 RebornBuddy 原版参考源码，不参与本工程编译，也不要把它的 resx 打进 dll -->
     <Compile Remove="rbSrc\**" />
     <None Remove="rbSrc\**" />
+    <EmbeddedResource Remove="rbSrc\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,14 +34,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- 卫月插件列表里的图标：Dalamud 会读 <dll 所在目录>\images\icon.png（512×512 正方形），
-         所以必须连同 dll 一起拷到输出目录 -->
-    <None Update="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 卫月插件列表里的图标：Dalamud 固定读 <dll 所在目录>\images\icon.png（512×512 正方形）。
+         源文件只有 Assets\icon.png 一份，构建时以 Link 指定输出到 images\icon.png -->
+    <None Update="Assets\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- 插件图标：以嵌入资源形式打进 dll，用 ITextureProvider.GetFromManifestResource 读取，不依赖外部文件路径 -->
-    <None Remove="Assets\icon.png" />
+    <!-- 同一份图再以嵌入资源打进 dll，供插件窗口自己绘制（IconTexture.cs 按 LogicalName 取） -->
     <EmbeddedResource Include="Assets\icon.png" LogicalName="AutoTrade.Assets.icon.png" />
   </ItemGroup>
 
