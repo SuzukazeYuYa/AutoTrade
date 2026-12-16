@@ -33,6 +33,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- 卫月插件列表里的图标：Dalamud 会读 <dll 所在目录>\images\icon.png（512×512 正方形），
+         所以必须连同 dll 一起拷到输出目录 -->
+    <None Update="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- 插件图标：以嵌入资源形式打进 dll，用 ITextureProvider.GetFromManifestResource 读取，不依赖外部文件路径 -->
     <None Remove="Assets\icon.png" />
     <EmbeddedResource Include="Assets\icon.png" LogicalName="AutoTrade.Assets.icon.png" />

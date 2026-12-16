@@ -10,8 +10,9 @@
 | --- | --- |
 | `Plugin.cs` | 插件入口、`/autotrade` 命令、Framework 帧驱动、窗口管理 |
 | `Svc.cs` | Dalamud 服务容器 |
-| `IconTexture.cs` | 插件图标：嵌入资源加载与取纹理 |
+| `IconTexture.cs` | 插件图标（窗口内显示）：嵌入资源加载与取纹理 |
 | `Assets/icon.png` | 图标原图（512×512），打包进 dll 作嵌入资源 |
+| `images/icon.png` | **卫月插件列表用的图标**（512×512 正方形），构建时拷到 dll 同目录 |
 | `Configuration.cs` | 配置：金币总额、清单（物品 + HQ + 数量） |
 | `Inventory.cs` | 主背包（1~4 号包 + 水晶）扫描、HQ 的 TrueItemId、堆叠合并 |
 | `TradeApi.cs` | 交易窗口按钮点击、数量窗口、确认框、`SendTradeRequest`、`SetTradeGilAmount`、放入物品 |
@@ -125,6 +126,20 @@
 哪一步没出现，日志里就有答案。也可以手动打 `/autotrade dump` 把当前窗口结构写进日志。
 
 作为开发插件加载：`/xlplugins` → 开发插件 → 添加插件路径 `D:\Projects\Dalamud\AutoTrade\bin\Release`。
+
+## 图标
+
+插件列表里的图标不是从 dll 里读的，而是**固定从 dll 同目录的 `images\icon.png` 读**（Dalamud `PluginImageCache.DownloadPluginIconAsync`：`plugin is { IsDev: true }` 时先找 `<dll 目录>\images\icon.png`，读不到才退回清单里的 `IconUrl`）。所以：
+
+| 位置 | 用途 |
+| --- | --- |
+| `images\icon.png`（项目根） | 图标源文件，`.csproj` 里以 `CopyToOutputDirectory=PreserveNewest` 拷到 `bin\Release\images\icon.png` |
+| `bin\Release\images\icon.png` | 卫月插件列表实际读取的文件 |
+| `Assets\icon.png` | 同一张图，作嵌入资源打在 dll 里，只供插件窗口自己绘制用（`IconTexture.cs`） |
+
+- 必须是**正方形**且不超过 512×512（Dalamud 用 `requireSquare: true` 校验，`PluginIconWidth/Height = 512`）。
+- `AutoTrade.json` 里也写了 `IconUrl` 指向仓库里的 `images/icon.png`，将来作为第三方插件分发时用得上。
+- 换图后图标有缓存：`PluginImageCache.pluginIconMap` 按插件 ID 记一次，重载插件不会刷新，**要重启游戏（或重启 XIVLauncher 的 Dalamud）**才会重新读。
 
 ## 版本控制
 
