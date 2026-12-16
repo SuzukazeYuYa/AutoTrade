@@ -142,6 +142,13 @@ AutoTrade/
 
 作为开发插件加载：`/xlplugins` → 开发插件 → 添加插件路径 `D:\Projects\Dalamud\AutoTrade\bin\Release`。
 
+用 Rider 打开时**打开 `AutoTrade.sln` 而不是单个 `AutoTrade.csproj`**：只有存在解决方案文件，工具栏右侧（运行按钮组左边）才会出现 Build 配置下拉，可以在 `Debug | x64` 和 `Release | x64` 之间切换。sln 里只保留这两个配置，因为工程 `<Platforms>` 只有 x64。
+
+注意两点：
+
+- `bin\Release` 是 Dalamud 的开发插件路径，切到 Debug 后产物落在 `bin\Debug`，游戏里加载的还是旧 dll。
+- `csproj` 里 `<DebugType>none</DebugType>` 是全局的，Debug 配置也不产出 `.pdb`，断点调试需要把它改成按 `$(Configuration)` 条件区分。
+
 ## 图标
 
 插件列表里的图标不是从 dll 里读的，而是**固定从 dll 同目录的 `images\icon.png` 读**（Dalamud `PluginImageCache.DownloadPluginIconAsync`：`plugin is { IsDev: true }` 时先找 `<dll 目录>\images\icon.png`，读不到才退回清单里的 `IconUrl`）。仓库里只保留**一份**源图，构建时一条 `Link` 搞定两条通路：
