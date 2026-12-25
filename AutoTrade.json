@@ -4,7 +4,7 @@
   "Punchline": "对目标玩家自动交付指定物品与金币，并自动接受收到的交易。",
   "Description": "按背包物品与金币清单，分轮向目标玩家发起交易、放入物品与金币、锁定并确认；支持自动接受他人发起的交易（自动点「提出条件」与「是」）。",
   "InternalName": "AutoTrade",
-  "AssemblyVersion": "1.0.0.0",
+  "AssemblyVersion": "1.0.0.1",
   "ApplicableVersion": "any",
   "DalamudApiLevel": 15,
   "Tags": [ "utility", "automation", "trade" ],
